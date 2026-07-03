@@ -1,0 +1,191 @@
+# ============================================================
+# 选题模板文件
+# 格式：每个 [[topics]] 条目 = 一个选题模板
+# 字段：
+#   id              - 唯一标识 (type_number)
+#   content_type    - math_rigorous | math_casual | fanfic | brainstorm | essay
+#   title           - 文章标题（含类型前缀）
+#   prompt          - 核心创作提示
+#   reference_hints - 参考来源（可选）
+#   last_used       - 上次使用日期，""=从未使用
+# ============================================================
+
+# ========================
+# math_rigorous — 【Mkdc】正经数学科普 (4个)
+# ========================
+
+[[topics]]
+id = "math_rigorous_01"
+content_type = "math_rigorous"
+title = "【Mkdc】Sobolev嵌入定理：从直观到严格的降维指南"
+prompt = "系统地解释Sobolev嵌入定理的直观意义——为什么函数的光滑性可以'补偿'可积性。从 H^1(Ω) 嵌入 L^6(Ω) 在三维空间的具体例子出发，逐步建立到一般 Sobolev 不等式的严格叙述。核心信息：光滑性不够→需要更多可积性；可积性不够→需要更多光滑性。最后给出一个完整的证明框架。"
+reference_hints = ["Evans PDE §5.6", "Brezis Functional Analysis Ch.9", "Adams & Fournier Sobolev Spaces"]
+last_used = ""
+
+[[topics]]
+id = "math_rigorous_02"
+content_type = "math_rigorous"
+title = "【Mkdc】Von Neumann稳定性分析：为什么你的有限差分格式会炸"
+prompt = "介绍有限差分数值格式的 Von Neumann 稳定性分析方法。核心思路：将离散 Fourier 模的放大因子限制在单位圆内。从热方程的一维显式格式出发，严格推导稳定性条件 Δt ≤ (Δx)²/2α。给出多个典型格式的放大因子表格。用具体算例直观展示稳定/不稳定的区别。"
+reference_hints = ["Strikwerda Finite Difference Schemes §3", "LeVeque Finite Difference Methods", "Thomas Numerical PDEs"]
+last_used = ""
+
+[[topics]]
+id = "math_rigorous_03"
+content_type = "math_rigorous"
+title = "【Mkdc】弱解与变分形式：为什么要对测试函数积分"
+prompt = "从零开始讲解椭圆PDE的弱解概念。为什么不能直接解强形式？为什么引入测试函数？从 Poisson 方程 -Δu=f 的 Dirichlet 问题出发：乘测试函数 → 分部积分 → 边界项消失 → 得到变分形式。逐步建立 Lax-Milgram 定理的应用框架。强调弱解的存在性、唯一性和正则性三步验证。"
+reference_hints = ["Evans PDE §6", "Gilbarg & Trudinger Elliptic PDEs", "Braess Finite Elements"]
+last_used = ""
+
+[[topics]]
+id = "math_rigorous_04"
+content_type = "math_rigorous"
+title = "【Mkdc】PINN的误差来源：逼近误差、优化误差、泛化误差三重分解"
+prompt = "将物理信息神经网络(PINN)的误差系统分解为三类：逼近误差（神经网络能否表达真解）、优化误差（训练是否收敛到最优）、泛化误差（配点之外的区域精度如何）。给出每类误差的上界估计和当前研究进展。重点讲解 PINN 的误差为什么和传统数值方法不同——损失函数不是能量的直接最小化。"
+reference_hints = ["Raissi et al. 2019 PINN", "Lu et al. 2021 DeepXDE", "Shin et al. 2020 Error Analysis of PINNs", "Mishra & Molinaro 2022"]
+last_used = ""
+
+# ========================
+# math_casual — 轻松项目分享 (4个)
+# ========================
+
+[[topics]]
+id = "math_casual_01"
+content_type = "math_casual"
+title = "我用了三个月，终于让一个PINN成功收敛——这三个月我踩过的每一个坑"
+prompt = "以个人经历分享PINN实验中的各种失败和问题：损失函数不下降、边界条件不满足、配点策略选错、学习率调不好。用荒诞化手法描述每次debug的绝望和灵光一现。关键信息是真实的PINN训练经验——自适应激活函数为什么有用、L-BFGS和Adam怎么搭配、权重策略的实际效果。语气是自嘲的'黄晓黑'声音。"
+reference_hints = ["个人PINN实验记录", "DeepXDE文档", "PINN论文实践经验"]
+last_used = "2026-07-03"
+
+[[topics]]
+id = "math_casual_02"
+content_type = "math_casual"
+title = "克研模拟器开发手记：我用Python做了一款克苏鲁风格游戏，然后它卡在了线程死锁"
+prompt = "分享 CthulhuAcademy（克苏鲁+研究生模拟器）项目开发经历。从最初的创意——'如果研究生日常本身就是一种克苏鲁体验'——到技术实现（Python/Tkinter）、到遇到的坑（线程死锁、UI卡顿、API调用超时）。用荒诞化手法：bug 当作不可名状的存在、debug 当作调查员的san check。展示具体代码片段和技术决策。"
+reference_hints = ["~/Projects/Games/CthulhuAcademy", "Python Tkinter文档", "threading模块"]
+last_used = ""
+
+[[topics]]
+id = "math_casual_03"
+content_type = "math_casual"
+title = "从Matlab叛逃到Python：一个数值计算用户的迁徙报告"
+prompt = "分享从Matlab迁移到Python做数值计算的经历。对比两者的实际体验：矩阵操作（numpy vs matlab原生）、绘图（matplotlib vs matlab plot）、PDE求解（FEniCS vs PDE Toolbox）。诚实地评价：Matlab在哪些地方仍然更好用（矩阵索引、文档质量），Python在哪些地方碾压（免费、生态、AI集成）。幽默口吻：叛逃的第一天、第30天、第365天的心理变化。"
+reference_hints = ["numpy vs matlab对比", "FEniCS文档", "scipy文档"]
+last_used = ""
+
+[[topics]]
+id = "math_casual_04"
+content_type = "math_casual"
+title = "我搭建了一个AI写作管线——然后用它写了一篇关于自己的文章"
+prompt = "分享搭建 content_pipeline 项目的过程——从一个简单的'能不能让AI帮我在公众号日更'的想法，到实际设计选题模板、声音档案、Codex审查的完整管线。用元叙事手法：这篇文章本身可能就是管线生成的，或者不是——读者来猜。穿插真实的架构决策（为什么用预设模板而不是动态选题、为什么要Codex cross-review）。"
+reference_hints = ["content_pipeline项目", "DeepSeek API", "wechatpy文档"]
+last_used = "2026-07-03"
+
+# ========================
+# fanfic — 【二创】少女乐队二创 (4个)
+# ========================
+
+[[topics]]
+id = "fanfic_01"
+content_type = "fanfic"
+title = "【二创】当MyGO!!!!!的排练室出现了一只薛定谔的猫"
+prompt = "MyGO成员在排练室发现一个密封盒子，上面写着'猫生死未知'。用薛定谔猫的思想实验重构MyGO乐队的日常：灯想打开盒子（她在意活着的猫），立希反对（排练要紧），爱音在Google'薛定谔的猫'，素世在耐心地解释量子力学的哥本哈根诠释，而乐奈一直盯着盒子看——她好像知道里面是什么。笑声与荒诞中，量子力学被准确使用。"
+reference_hints = ["薛定谔猫思想实验", "BanG Dream! It's MyGO!!!!! 剧情"]
+last_used = ""
+
+[[topics]]
+id = "fanfic_02"
+content_type = "fanfic"
+title = "【二创】用群论分析Ave Mujica：为什么Doloris是中心化子"
+prompt = "用群论的语言重构Ave Mujica的角色关系。Doloris是群的中心化子——她与所有成员的关系定义了群的结构。Uika是正规子群（她的存在让群可以做商）。Sakiko是生成元——整个群由她生成，但她自身不稳定（虚数根）。用D_4群（正方体的对称群）来对应五个成员的关系（需要一点创造性映射）。"
+reference_hints = ["群论基础：群、子群、中心化子、正规子群", "Ave Mujica角色设定"]
+last_used = ""
+
+[[topics]]
+id = "fanfic_03"
+content_type = "fanfic"
+title = "【二创】信息熵与春日影：测量一支乐队有多少'可能性'"
+prompt = "用信息论框架分析MyGO的乐队动力学。把每首歌的编曲看作一个随机过程——熵反映了乐队的'自由度'或'不可预测性'。春日影的熵是最高的（每次演出都不一样的微妙差别），而Ave Mujica的演出熵极低（精确到每个音符）。那问题来了：高熵好还是低熵好？从信息论到乐队哲学。"
+reference_hints = ["Shannon信息熵", "MyGO春日影", "信息论基础"]
+last_used = ""
+
+[[topics]]
+id = "fanfic_04"
+content_type = "fanfic"
+title = "【二创】如果MyGO成员参加了一个AI安全研讨会"
+prompt = "MyGO成员受邀参加'大规模语言模型的安全与伦理'研讨会（没有人知道为什么）。灯在认真做笔记，素世提了一个让所有研究者沉默的问题，爱音在尝试jailbreak会议室的GPT-4，立希在质疑整个AI产业的可解释性不足，而乐奈在研讨会开始五分钟后就睡着了。会议结束时，灯用一首诗回应了AI对齐问题的核心困境。"
+reference_hints = ["AI Safety基础概念", "RLHF", "Constitutional AI"]
+last_used = ""
+
+# ========================
+# brainstorm — 【脑洞】荒谬前提→严肃展开 (4个)
+# ========================
+
+[[topics]]
+id = "brainstorm_01"
+content_type = "brainstorm"
+title = "【脑洞】G(64)和可观测宇宙的质量，哪个更大？"
+prompt = "从一个小问题出发：Graham数（G(64)）和可观测宇宙的质量（以克为单位），哪个更大？你可能会直觉觉得宇宙质量更大——但它是一个具体的物理量，而G(64)是用Knuth箭头疯狂叠加的怪物。我们开始算。先算宇宙质量（~10^55克），然后试图理解G(1)有多大，然后G(2)……在G(2)的时候宇宙已经输了。在G(3)的时候，比较本身失去了意义。最后承认这整篇文章是一个巨大的笑话，但这个笑话展示了人类的有限和数学的无限。"
+reference_hints = ["Graham数", "Knuth上箭头表示法", "可观测宇宙质量估算"]
+last_used = "2026-07-03"
+
+[[topics]]
+id = "brainstorm_02"
+content_type = "brainstorm"
+title = "【脑洞】如果数学定理有MBTI人格"
+prompt = "用MBTI框架分析著名数学定理的'人格'。中值定理是ESFJ（实用、保守、谁都离不开它）。Zorn引理是INTJ（抽象、强大、但没几个人真的懂）。不动点定理是INTP（让你知道存在但不告诉你具体在哪）。中心极限定理是ENTJ（统帅所有随机变量，无论分布）。Fermat大定理是INFJ（神秘了三百年然后被Wiles一个八页的lemma解决）。"
+reference_hints = ["MBTI人格类型", "主要数学定理列表"]
+last_used = ""
+
+[[topics]]
+id = "brainstorm_03"
+content_type = "brainstorm"
+title = "【脑洞】用SGD优化器视角审视恋爱关系"
+prompt = "把一段浪漫关系建模为一个非凸优化问题。每个人是你的损失函数——初始阶段梯度下降很快（蜜月期），然后进入平坦区域（日常），然后可能遇到局部最小值（'我们还行，但不够好'）。换一个人就是换一个损失函数——可能全局最小值更低，但收敛路径更长。Momentum是过去美好回忆带来的惯性。Weight decay是日常磨合对激情的衰减。最后结论：也许随机梯度下降不是最好的比喻，但至少它让分手听起来像一个优化决策。"
+reference_hints = ["SGD优化器原理", "Momentum/Adam", "非凸优化"]
+last_used = ""
+
+[[topics]]
+id = "brainstorm_04"
+content_type = "brainstorm"
+title = "【脑洞】如果有一个'任意函数的Fourier变换计算器'，你会先算哪个函数？"
+prompt = "从一串荒诞的Fourier变换计算提案出发：你的自拍照的Fourier变换→高维空间的面部特征；你的人生时间线→能不能找出'命运的周期性成分'；互联网所有猫图的合集→是否存在一个'猫图基频'。在荒诞中插入真实的Fourier分析概念（Parseval定理、不确定性原理、快速Fourier变换的复杂度）。最后用Convolution定理给自己收尾：我们每个人的生活，都是某种输入和某种卷积核的产物。"
+reference_hints = ["Fourier分析基础", "FFT", "Parseval定理"]
+last_used = ""
+
+# ========================
+# essay — 杂谈/随笔 (4个)
+# ========================
+
+[[topics]]
+id = "essay_01"
+content_type = "essay"
+title = "一个数学系研究生的日常：在定理和泡面之间"
+prompt = "以一天的时间线记录一个数学系研究生的日常——早上的闹钟、证明的凌晨、食堂的随机游走、导师例会上的假装听懂、和同学争论'可测函数'的确切定义持续四十分钟、深夜打开笔记本发现昨天的证明有一个致命错误、在认输之前最后看一遍讲义、然后在泡面的香味中重启明天。不煽情，不平淡，用具体的数学细节做质感锚点。"
+reference_hints = ["个人日常观察", "数学系研究生生活"]
+last_used = ""
+
+[[topics]]
+id = "essay_02"
+content_type = "essay"
+title = "论'先收藏再不看'：为什么我收藏了三百篇论文然后一篇也没读"
+prompt = "以自嘲口吻分析现代学术性的'收藏误'现象——从知乎高赞回答到arXiv论文到GitHub项目到微信公众号文章。用知识荒诞化手法：收藏夹是一个无限的Hilbert旅馆——它永远有空房间，你永远可以再多收藏一篇。收藏率>阅读率>理解率>引用率——一个严格递减的序列。最后承认这篇文章自己也会被收藏然后不读，整个框架自我瓦解。"
+reference_hints = ["Hilbert旅馆悖论", "知识管理理论"]
+last_used = ""
+
+[[topics]]
+id = "essay_03"
+content_type = "essay"
+title = "考试是一门手艺：从数学分析期末的最后一道题说起"
+prompt = "从一次数学分析考试的最后一道题出发——一道关于紧集上连续函数一致连续性的证明题——展开对'考试智慧'的反思。考试和数学研究不是一回事：考试要求在有限时间内精确复现已知定理，研究要求在不限时间内探索未知空间。但考试确实培养了一种特定的智力：在压力下调用压缩过的知识。用个人经历和具体的数学例子来说明'压缩态的数学知识'和'展开态的数学理解'之间的差异。"
+reference_hints = ["数学分析", "一致连续性", "紧集", "认知心理学"]
+last_used = ""
+
+[[topics]]
+id = "essay_04"
+content_type = "essay"
+title = "当DeepSeek写了一篇关于DeepSeek的文章"
+prompt = "一篇元叙事随笔——关于用AI写文章的悖论。如果这篇文章是DeepSeek生成的，那么你（人类读者）在读一个没有意识存在的意识流。如果这篇文章是人类写的，那么AI辅助写作的边界在哪里？用voice-profile的知识荒诞化装置：用信息熵测量'作者性'——一个人的文本熵是否独一无二？用哥德尔不完备定理的比喻：任何足够复杂的文本生成系统，都包含它自身无法证明的'原创声明'。最后承认：这个meta讨论太深了，让我们回到正题——这篇文章不错，对吧？"
+reference_hints = ["信息熵", "哥德尔不完备定理", "Turing测试", "LLM工作原理"]
+last_used = ""

@@ -1,0 +1,7 @@
+.env
+__pycache__/
+*.pyc
+drafts/
+published/
+state/
+.pytest_cache/

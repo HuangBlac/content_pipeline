@@ -1,0 +1,67 @@
+# Content Pipeline 配置文件
+# 非敏感配置项；API密钥等敏感信息在 .env 中
+
+[pipeline]
+daily_articles = 1
+review_required = true
+auto_publish = false
+
+[models]
+# 大纲/研究用快速模型
+fast_model = "deepseek-chat"
+# 全文生成用高质量模型
+quality_model = "deepseek-chat"
+# 温度范围
+outline_temperature = 0.3
+article_temperature = 0.45
+research_temperature = 0.15
+# 最大重试次数
+max_retries = 2
+
+[content_types]
+# 5种内容类型的轮换权重（总和=1.0）
+weights = { math_rigorous = 0.2, math_casual = 0.2, fanfic = 0.2, brainstorm = 0.2, essay = 0.2 }
+
+[content_types.descriptions]
+math_rigorous = "【Mkdc】正经数学科普——降维不降准"
+math_casual = "轻松项目分享——D声+知识荒诞化"
+fanfic = "【二创】少女乐队二创"
+brainstorm = "【脑洞】荒谬前提→严肃展开→自我瓦解"
+essay = "杂谈/随笔——个人经历锚点"
+
+[voice]
+# 默认声音寄存器
+default_register = "D"
+# 声音文档目录
+profile_dir = "voice_profiles"
+
+[wechat]
+# AppID 和 AppSecret 从环境变量读取
+# 草稿箱前缀标签
+draft_prefix = "[content_pipeline]"
+
+[paths]
+templates = "templates/topics.toml"
+drafts = "drafts"
+published = "published"
+state = "state"
+voice_profiles = "voice_profiles"
+
+[article]
+# 文章字数范围
+min_chars = 800
+max_chars = 4000
+# Codex review 最大轮次
+codex_max_rounds = 3
+
+[safety]
+# 必须排除的内容关键词（正则）
+banned_patterns = [
+    "男娘",
+    "性转",
+    "TS.?变身",
+    "异世界人妻",
+    "小阴茎",
+    "尿道",
+    "导尿袋",
+]
